@@ -1,0 +1,1 @@
+How do the probabilities change if we are using a softmax classifier and a cross-entropy loss, when we provide a datapoint $(x_0,y_0)$? If it is an exponential tilt, what is its relationship to generalized maximum entropy? What does this mean?

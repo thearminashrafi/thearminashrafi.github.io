@@ -1,0 +1,1 @@
+An exponential tilt is equivalent to an update to a prior distribution, given an expected value of a constraint of a statistics.
