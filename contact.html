@@ -8,6 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="contact">
@@ -15,26 +22,47 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="index.html">Armin Ashrafi</a>
-    <nav class="nav-links">
-      <a href="wiki/">Zettel</a>
-      <a href="contact.html" class="active">Contact</a>
-    </nav>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="assets/Resume_PhD.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="wiki/">Zettel</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark mode">☀</button>
+    </div>
   </div>
 </header>
 
 <main>
 
-  <!-- Contact -->
-  <div class="page">
+  <section class="page">
     <div class="wrap">
       <div class="sh">
         <span class="sh-label">Contact</span>
         <h1>Write to me</h1>
-        <p>Email is the best way to reach me. Just introduce yourself, say what you are working on, and we will go from there.</p>
+        <p>Email is the best way to reach me. Feel free to introduce yourself, share what you are working on, and we can go from there.</p>
       </div>
-      <a id="emailBtn" href="#" class="btn btn-fill">Show email address</a>
+
+      <div class="contact-box">
+        <div class="contact-row">
+          <span class="contact-label">Email</span>
+          <a id="emailBtn" href="#" class="btn btn-fill">Show email address</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Links</span>
+          <a href="assets/Resume_PhD.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+          <span style="color:var(--muted);">·</span>
+          <a href="https://github.com/thearminashrafi" target="_blank" rel="noopener">GitHub</a>
+          <span style="color:var(--muted);">·</span>
+          <a href="https://www.linkedin.com/in/armin-ashrafi-041006183/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Location</span>
+          <span style="color:var(--text-2);">Waterloo, Ontario, Canada</span>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
 </main>
 
@@ -42,6 +70,7 @@
   <div class="wrap">
     <nav class="footer-nav">
       <a href="index.html">Home</a>
+      <a href="assets/Resume_PhD.pdf" target="_blank" rel="noopener">CV</a>
       <a href="wiki/">Zettel</a>
     </nav>
     <p class="footer-copy">© <span id="year"></span> Armin Ashrafi</p>
@@ -51,13 +80,26 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  const toggle = document.getElementById('themeToggle');
+  function syncIcon() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    toggle.textContent = dark ? '☀' : '☾';
+    toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  }
+  syncIcon();
+  toggle.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    syncIcon();
+  });
+
   document.getElementById('emailBtn').addEventListener('click', function(e) {
     e.preventDefault();
-    const addr = 'arminashrafi' + '@' + 'proton.me';
+    const addr = 'armin.ashrafi' + '@' + 'uwaterloo.ca';
     this.textContent = addr;
     this.href = 'mailto:' + addr;
     this.classList.remove('btn-fill');
-    this.style.fontFamily = 'var(--sans)';
   });
 </script>
 </body>

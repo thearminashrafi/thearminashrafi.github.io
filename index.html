@@ -8,100 +8,79 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
-  <style>
-    /* Intro */
-    .research-intro {
-      display: flex; gap: 40px; align-items: flex-start;
-      justify-content: space-between;
-    }
-    .research-avatar {
-      width: 132px; height: 132px; flex-shrink: 0;
-      border-radius: 50%; object-fit: cover;
-      border: 1px solid var(--border); order: 2;
-    }
-    @media (max-width: 600px) {
-      .research-intro { flex-direction: column-reverse; gap: 20px; }
-    }
-
-    /* Publications */
-    .pub-list { display: flex; flex-direction: column; gap: 36px; }
-    .pub-entry { display: grid; grid-template-columns: 200px 1fr; gap: 24px; }
-    .pub-thumb { width: 100%; border: 1px solid var(--border); border-radius: var(--radius); }
-    .pub-entry-title { font-family: var(--sans); font-weight: 700; font-size: 16px; margin-bottom: 8px; color: var(--text); line-height: 1.4; }
-    .pub-entry-authors { font-size: 14px; color: var(--text-2); margin-bottom: 4px; line-height: 1.5; }
-    .pub-entry-authors strong { color: var(--text); }
-    .pub-entry-venue { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
-    .pub-entry-links { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; font-family: var(--sans); }
-    .pub-link {
-      font-size: 13px; font-weight: 600; color: var(--accent);
-      background: none; border: none; padding: 0; cursor: pointer;
-      text-decoration: none; border-bottom: 1px solid var(--border);
-      font-family: var(--sans);
-    }
-    .pub-link:hover { border-color: var(--accent); }
-    .pub-link.disabled { color: var(--muted); cursor: default; pointer-events: none; border-color: transparent; }
-    .pub-entry-summary { font-size: 14px; color: var(--text-2); font-style: italic; margin: 0; }
-    .pub-expand {
-      margin-top: 14px; padding: 14px 16px;
-      background: var(--bg-2); border: 1px solid var(--border);
-      border-radius: var(--radius); font-size: 13.5px;
-      color: var(--text-2); line-height: 1.7;
-    }
-    .pub-expand[hidden] { display: none; }
-    pre.pub-expand {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      white-space: pre-wrap; overflow-x: auto;
-    }
-    @media (max-width: 560px) {
-      .pub-entry { grid-template-columns: 1fr; }
-    }
-  </style>
 </head>
 <body data-page="home">
 
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="index.html">Armin Ashrafi</a>
-    <nav class="nav-links">
-      <a href="wiki/">Zettel</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="assets/Resume_PhD.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="wiki/">Zettel</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark mode">☀</button>
+    </div>
   </div>
 </header>
 
 <main>
 
-  <!-- Intro -->
-  <div class="page">
+  <!-- Profile Hero -->
+  <section class="page">
     <div class="wrap">
-      <div class="research-intro">
+      <div class="profile-hero">
         <div>
-          <span class="sh-label">Academic Work</span>
-          <h1 style="font-size:clamp(26px, 4.5vw, 34px); margin-bottom:12px;">Armin Ashrafi</h1>
-          <p style="font-size:16px; color:var(--text-2); max-width:56ch; line-height:1.7;">
-            I am an incoming PhD student at the University of Waterloo, working with
-            Professor Pascal Poupart. Previously, I did my master's degree at the
-            University of Alberta, under the supervision of Prof. Adam White and
-            Prof. Levi Lelis. Prior to that, I finished my bachelor's degree at IAU,
-            in Tehran. My work is focused on continual learning and reinforcement learning.
+          <span class="profile-kicker">Academic Homepage</span>
+          <h1 class="profile-name">Armin Ashrafi</h1>
+          <p class="profile-role">Incoming PhD Student in Computer Science · University of Waterloo</p>
+          <p class="profile-bio">
+            I am starting my PhD in Computer Science at the
+            <a href="https://cs.uwaterloo.ca/" target="_blank" rel="noopener">University of Waterloo</a>
+            (David R. Cheriton School of Computer Science) under the supervision of
+            Professor Pascal Poupart. Previously, I completed my Master of Computing Science
+            at the University of Alberta with Prof. Adam White and Prof. Levi Lelis, and my
+            bachelor's degree in Mathematics &amp; Computing Science at IAU in Tehran.
+            My research focuses on the foundations of continual learning and reinforcement learning.
           </p>
+
+          <div class="profile-links">
+            <a class="profile-link primary" href="assets/Resume_PhD.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+            <a class="profile-link" href="mailto:armin.ashrafi@uwaterloo.ca">armin.ashrafi@uwaterloo.ca</a>
+            <a class="profile-link" href="https://github.com/thearminashrafi" target="_blank" rel="noopener">GitHub</a>
+            <a class="profile-link" href="https://www.linkedin.com/in/armin-ashrafi-041006183/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+
+          <div class="interests" aria-label="Research interests">
+            <span class="tag tag-accent">Continual Learning</span>
+            <span class="tag tag-accent">Reinforcement Learning</span>
+            <span class="tag">Neurosymbolic AI</span>
+          </div>
         </div>
-        <img class="research-avatar" src="assets/armin.jpg" alt="Armin Ashrafi" />
+        <img class="profile-avatar" src="assets/armin.jpg" alt="Portrait of Armin Ashrafi" />
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- Publications -->
-  <div class="page">
+  <section class="page">
     <div class="wrap">
       <div class="sh">
-        <span class="sh-label">Output</span>
+        <span class="sh-label">Research Output</span>
         <h2>Publications</h2>
       </div>
 
       <div class="pub-list">
-        <div class="pub-entry">
+        <article class="pub-entry">
           <img class="pub-thumb" src="assets/endpoint-replay.png" alt="Figure from Endpoint Replay paper" />
           <div>
             <div class="pub-entry-title">Endpoint Replay: Compressing the Recency Buffer in Deep Reinforcement Learning</div>
@@ -109,9 +88,7 @@
             <div class="pub-entry-venue"><em>Reinforcement Learning Journal (RLJ)</em>, 2026</div>
 
             <div class="pub-entry-links">
-              <span class="pub-link disabled" title="Not posted yet">Paper</span>
               <a class="pub-link" href="https://scholar.google.ca/scholar?q=Endpoint+Replay+Panahi+2026" target="_blank" rel="noopener">Scholar</a>
-              <span class="pub-link disabled" title="Not posted yet">Code</span>
               <button class="pub-link" type="button" data-toggle="abstract-endpoint">Abstract</button>
               <button class="pub-link" type="button" data-toggle="bibtex-endpoint">BibTeX</button>
             </div>
@@ -129,16 +106,51 @@
     year = {2026}
 }</pre>
           </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="page">
+    <div class="wrap">
+      <div class="sh">
+        <span class="sh-label">Background</span>
+        <h2>Education</h2>
+      </div>
+
+      <div class="edu-list">
+        <div class="edu-item">
+          <div class="edu-date">Starting Jan 2027</div>
+          <div>
+            <div class="edu-title">PhD in Computer Science</div>
+            <div class="edu-meta">University of Waterloo · David R. Cheriton School of Computer Science<br>Advisor: Prof. Pascal Poupart</div>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-date">Aug 2026</div>
+          <div>
+            <div class="edu-title">Master of Computing Science</div>
+            <div class="edu-meta">University of Alberta · Edmonton, AB<br>Advisors: Prof. Adam White, Prof. Levi Lelis</div>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-date">Sep 2023</div>
+          <div>
+            <div class="edu-title">Bachelor of Mathematics &amp; Computing Science</div>
+            <div class="edu-meta">Islamic Azad University · Tehran, Iran</div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
 </main>
 
 <footer class="footer">
   <div class="wrap">
     <nav class="footer-nav">
+      <a href="assets/Resume_PhD.pdf" target="_blank" rel="noopener">CV</a>
       <a href="wiki/">Zettel</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -148,6 +160,20 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  const toggle = document.getElementById('themeToggle');
+  function syncIcon() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    toggle.textContent = dark ? '☀' : '☾';
+    toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  }
+  syncIcon();
+  toggle.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    syncIcon();
+  });
 
   document.querySelectorAll('.pub-link[data-toggle]').forEach(btn => {
     btn.addEventListener('click', () => {
